@@ -30,8 +30,8 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
-          enablement: true
-          token: ${{ secrets.GH_PAGES_TOKEN }}
+          enablement: ${{ secrets.GH_PAGES_TOKEN != '' }}
+          token: ${{ secrets.GH_PAGES_TOKEN || github.token }}
 
       - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
