@@ -1,0 +1,12 @@
+{
+    "refreshInterval": 60000,
+    "websites": [
+        "https://github.com",
+        "https://python.org",
+        "https://youtube.com"
+    ],
+    "music": [
+        { "title": "Jusqu'au dernier gramme", "artist": "PNL", "src": "./music/pnl.wav" },
+        { "title": "Mon Frère - Saif", "artist": "Saif", "src": "./music/saif.wav" }
+    ]
+}

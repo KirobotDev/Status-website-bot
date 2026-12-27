@@ -13,7 +13,7 @@ const client = new Client({
 
 const prefix = "+";
 
-const websites = [
+const websites = Array.isArray(config.websites) ? config.websites : [
     "https://github.com",
     "https://python.org",
     "https://youtube.com"
@@ -53,6 +53,56 @@ if (count_website_on >= count_website_off) {
 } else {
     color = 'Red'
 }
+
+const statusFile = './website/status.json';
+const uptime = {};
+
+if (fs.existsSync(statusFile)) {
+    try {
+        const previous = JSON.parse(fs.readFileSync(statusFile, 'utf8'));
+        for (const site of previous.sites || []) {
+            uptime[site.url] = { checks: site.checks || 0, online: site.online || 0 };
+        }
+    } catch {}
+}
+
+async function updateStatus() {
+    const sites = [];
+
+    for (const website of websites) {
+        const start = Date.now();
+        let up = false;
+        let status = null;
+
+        try {
+            const res = await fetch(website);
+            status = res.status;
+            up = res.status === 200;
+        } catch {}
+
+        const entry = uptime[website] || { checks: 0, online: 0 };
+        entry.checks += 1;
+        if (up) entry.online += 1;
+        uptime[website] = entry;
+
+        sites.push({
+            url: website,
+            up,
+            status,
+            responseTime: Date.now() - start,
+            uptime: Math.round((entry.online / entry.checks) * 10000) / 100,
+            checks: entry.checks
+        });
+    }
+
+    fs.writeFileSync(statusFile, JSON.stringify({
+        updatedAt: new Date().toISOString(),
+        sites
+    }, null, 4));
+}
+
+updateStatus();
+setInterval(updateStatus, 5 * 60 * 1000);
 
 client.on(Events.ClientReady, readyClient => {
     console.log(`Bot start sur : ${readyClient.user.tag}!`);

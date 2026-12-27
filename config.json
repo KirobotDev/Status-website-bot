@@ -1,4 +1,9 @@
 {
     "channel_id_config": "",
-    "on_off": "0"
+    "on_off": "0",
+    "websites": [
+        "https://github.com",
+        "https://python.org",
+        "https://youtube.com"
+    ]
 }
