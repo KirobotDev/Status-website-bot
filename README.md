@@ -6,17 +6,22 @@ A simple Discord bot that checks the availability of multiple websites and displ
 
 ## 🛠️ Stack Used & Tools
 
-\<p align="left">   \<img src="[https://skillicons.dev/icons?i=nodejs](https://skillicons.dev/icons?i=nodejs)" />   \<img src="[https://skillicons.dev/icons?i=discordjs](https://skillicons.dev/icons?i=discordjs)" />   \<img src="[https://skillicons.dev/icons?i=sublime](https://skillicons.dev/icons?i=sublime)" />   \<img src="[https://skillicons.dev/icons?i=npm](https://skillicons.dev/icons?i=npm)" /> \</p>
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=nodejs" />
+  <img src="https://skillicons.dev/icons?i=discordjs" />
+  <img src="https://skillicons.dev/icons?i=sublime" />
+  <img src="https://skillicons.dev/icons?i=npm" />
+</p>
 
 ## 📸 Usage Examples
 
 #### Mostly Online 🟢
 
-\<img src="[https://i.postimg.cc/gJNmvVtr/image.png](https://i.postimg.cc/gJNmvVtr/image.png)" />
+<img src="https://i.postimg.cc/gJNmvVtr/image.png" />
 
 #### Mostly Offline / Errors 🔴
 
-\<img src="[https://i.postimg.cc/SRH0rD6K/image.png](https://i.postimg.cc/SRH0rD6K/image.png)" />
+<img src="https://i.postimg.cc/SRH0rD6K/image.png" />
 
 ---
 
